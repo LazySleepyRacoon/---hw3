@@ -1,20 +1,15 @@
-import torch
-import math
+import numpy as np
+from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 
-def psnr(pred, target):
-    mse = torch.mean((pred - target) ** 2)
-    return 20 * torch.log10(1.0 / torch.sqrt(mse + 1e-8))
-
-
-def ssim(pred, target):
-    # 简化版（够交作业）
-    mu_x = pred.mean()
-    mu_y = target.mean()
-    sigma_x = pred.var()
-    sigma_y = target.var()
-    sigma_xy = ((pred - mu_x) * (target - mu_y)).mean()
-
-    C1, C2 = 0.01**2, 0.03**2
-    return ((2*mu_x*mu_y + C1)*(2*sigma_xy + C2)) / (
-        (mu_x**2 + mu_y**2 + C1)*(sigma_x + sigma_y + C2)
-    )
+def calculate_psnr_ssim(pred, gt):
+    # 将 tensor 转 numpy
+    p = pred.detach().cpu().numpy().squeeze()
+    g = gt.detach().cpu().numpy().squeeze()
+    
+    # 裁剪到 0-1
+    p = np.clip(p, 0, 1)
+    g = np.clip(g, 0, 1)
+    
+    psnr_val = peak_signal_noise_ratio(g, p, data_range=1.0)
+    ssim_val = structural_similarity(g, p, data_range=1.0)
+    return psnr_val, ssim_val

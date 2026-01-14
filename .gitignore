@@ -1,1 +1,20 @@
-/data
+# 忽略数据文件
+data/
+*.h5
+*.npy
+
+# 忽略模型权重
+checkpoints/
+*.pth
+
+# 忽略 Python 缓存
+__pycache__/
+*.pyc
+
+# 忽略结果图片 (如果你不想上传)
+results/
+report_assets/
+
+# 忽略环境文件夹
+.idea/
+.vscode/
